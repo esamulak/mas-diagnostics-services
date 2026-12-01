@@ -26,18 +26,20 @@ project/                                      # packages: pl.es8it.mas.diagnosti
 
 ## Code style
 
-- Dependencies point inwards: `infrastructure` → `application` → `domain`.
-- Use Spring and contract DTOs only in `infrastructure`.
-- Use `domain/repository` to load and save the model, `application/port/out` for any other output.
-- Group `application/port/in` use cases in `...Service` interfaces, implemented by `...ServiceImpl` in `application/service`.
+- Depend only inwards: `infrastructure` → `application` → `domain`.
+- Load and save the model via `domain/repository`.
+- Put use cases in `port/in` as `...Service`, implemented by `...ServiceImpl` in `application/service`; other output in `port/out`.
 - Name `application/data` classes `...Input` and `...Output`.
-- Write unit tests only for application logic, without Spring.
-- Use BDDMockito for mocks in tests.
-- Do not write comments in code, except `// TODO:`.
-- Do not concatenate strings with `+`.
-- Do not hard-code values that a contract or configuration provides.
+- Keep Spring and contract DTOs in `infrastructure`, `@Bean` methods in `infrastructure/config`.
+- Validate contract DTOs with jakarta `Validator`.
+- Map enums by name: `valueOf(source.name())`.
+- Configure in `application.yml` under `mas.*`, with env vars for external systems.
+- Unit-test only application logic, without Spring, with BDDMockito.
 - Prefer the simplest solution that works.
-- Never remove requirements or dependencies without asking.
+- Don't write comments except `// TODO:`.
+- Don't concatenate strings with `+`.
+- Don't hard-code values from contracts or configuration.
+- Ask before removing requirements or dependencies.
 
 ## Key commands
 
