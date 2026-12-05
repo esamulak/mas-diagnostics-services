@@ -14,7 +14,6 @@ public class DiagnosticsServiceImpl implements DiagnosticsService {
 
     @Override
     public IgnitionOutput getIgnitionStatus() {
-        // TODO: Pending implementation
-        return null;
+        return new IgnitionOutput(vehiclePort.getIgnitionStatus().status());
     }
 }
