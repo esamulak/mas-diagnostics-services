@@ -44,6 +44,8 @@ project/                                      # packages: pl.es8it.mas.diagnosti
 - Don't concatenate strings with `+`.
 - Don't hard-code values from contracts or configuration.
 - Ask before removing requirements or dependencies.
+- Run the local environment from `docker-compose.yml` on minimal `-alpine` images, each with `mem_limit`, a healthcheck and env vars with defaults.
+- Build the service image from the prebuilt `bootJar` in the root `Dockerfile`.
 
 ## Key commands
 
@@ -51,6 +53,8 @@ project/                                      # packages: pl.es8it.mas.diagnosti
 ./gradlew build
 ./gradlew :application:test
 ./gradlew :infrastructure:bootRun
+./gradlew :infrastructure:bootJar && docker compose up -d --build
+docker compose down
 ```
 
 ## Workflow
@@ -65,9 +69,10 @@ Stop only for commit message approval; then commit and continue automatically.
 6. Propose a commit message.
 7. Implement the adapters in `infrastructure`.
 8. Ensure `./gradlew build` passes.
-9. Add every repeating pattern to this file.
+9. Prepare the local environment: add every new external dependency to `docker-compose.yml` and ensure `docker compose up` starts the service healthy.
 10. Propose a commit message.
 11. Repeat from 2 until all requirements are done.
+12. Add every repeating pattern to this file.
 
 ## Git
 
