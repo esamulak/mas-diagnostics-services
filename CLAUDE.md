@@ -37,6 +37,7 @@ project/                                      # packages: pl.es8it.mas.diagnosti
 - Unit-test only application logic, without Spring, with BDDMockito.
 - Prefer the simplest solution that works.
 - Don't write comments except `// TODO:`.
+- Mark stubbed code in the Red step with `// TODO: Pending implementation`.
 - Don't concatenate strings with `+`.
 - Don't hard-code values from contracts or configuration.
 - Ask before removing requirements or dependencies.
