@@ -33,6 +33,9 @@ project/                                      # packages: pl.es8it.mas.diagnosti
 - Keep Spring and contract DTOs in `infrastructure`, `@Bean` methods in `infrastructure/config`.
 - Validate contract DTOs with jakarta `Validator`.
 - Map enums by name: `valueOf(source.name())`.
+- Implement contract `...Api` interfaces as `...Controller` in `adapter/web/rest`.
+- Implement `port/out` as `...<Technology>Adapter` in `adapter/<kind>/<technology>`, created by `@Bean` in the shared `infrastructure/config/AdapterConfiguration`.
+- Throw mas-core exceptions from adapters, with the error message from the requirements.
 - Configure in `application.yml` under `mas.*`, with env vars for external systems.
 - Unit-test only application logic, without Spring, with BDDMockito.
 - Prefer the simplest solution that works.
