@@ -33,21 +33,19 @@ public class VehicleRabbitMqAdapter implements VehiclePort {
     private static final String VEHICLE_NOT_CONNECTED = "No connection to the vehicle";
     private static final String VEHICLE_SOFTWARE_ERROR = "Vehicle software error";
     private static final String VEHICLE_NOT_RESPONDING = "Vehicle is not responding";
-    // TODO: Take from endpoints.response-timeout in mas-autotests requirements/technical/configuration.properties
-    private static final Duration RESPONSE_TIMEOUT = Duration.ofSeconds(5);
-
     private final RabbitTemplate rabbitTemplate;
     private final AmqpAdmin amqpAdmin;
     private final JsonMapper jsonMapper;
     private final Validator validator;
+    private final Duration responseTimeout;
 
     public VehicleRabbitMqAdapter(RabbitTemplate rabbitTemplate, AmqpAdmin amqpAdmin, JsonMapper jsonMapper,
                                   Validator validator, Duration responseTimeout) {
-        // TODO: Pending implementation
         this.rabbitTemplate = rabbitTemplate;
         this.amqpAdmin = amqpAdmin;
         this.jsonMapper = jsonMapper;
         this.validator = validator;
+        this.responseTimeout = responseTimeout;
     }
 
     @Override
@@ -66,7 +64,7 @@ public class VehicleRabbitMqAdapter implements VehiclePort {
         var correlation = new CorrelationData();
         rabbitTemplate.send(EXCHANGE, IGNITION_REQUEST, MessageBuilder.withBody(new byte[0]).build(), correlation);
         try {
-            correlation.getFuture().get(RESPONSE_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS);
+            correlation.getFuture().get(responseTimeout.toMillis(), TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new MasInternalServerException();
@@ -79,7 +77,7 @@ public class VehicleRabbitMqAdapter implements VehiclePort {
     }
 
     private Message receiveIgnition(String queueName) {
-        var response = rabbitTemplate.receive(queueName, RESPONSE_TIMEOUT.toMillis());
+        var response = rabbitTemplate.receive(queueName, responseTimeout.toMillis());
         if (response == null) {
             throw new MasServiceTimeoutException(VEHICLE_NOT_RESPONDING);
         }

@@ -1,6 +1,8 @@
 spring:
   application:
     name: mas-diagnostics-services
+  config:
+    import: classpath:technical/requirements.yaml
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
