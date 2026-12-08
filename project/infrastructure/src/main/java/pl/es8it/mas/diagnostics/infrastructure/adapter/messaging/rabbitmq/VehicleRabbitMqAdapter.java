@@ -42,7 +42,8 @@ public class VehicleRabbitMqAdapter implements VehiclePort {
     private final Validator validator;
 
     public VehicleRabbitMqAdapter(RabbitTemplate rabbitTemplate, AmqpAdmin amqpAdmin, JsonMapper jsonMapper,
-                                  Validator validator) {
+                                  Validator validator, Duration responseTimeout) {
+        // TODO: Pending implementation
         this.rabbitTemplate = rabbitTemplate;
         this.amqpAdmin = amqpAdmin;
         this.jsonMapper = jsonMapper;

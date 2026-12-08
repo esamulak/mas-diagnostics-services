@@ -18,6 +18,7 @@ public class AdapterConfiguration {
                                    JsonMapper jsonMapper,
                                    Validator validator) {
 
-        return new VehicleRabbitMqAdapter(rabbitTemplate, amqpAdmin, jsonMapper, validator);
+        // TODO: Pending implementation
+        return new VehicleRabbitMqAdapter(rabbitTemplate, amqpAdmin, jsonMapper, validator, null);
     }
 }

@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.amqp.core.AmqpAdmin;
@@ -26,6 +25,7 @@ import pl.es8it.mas.diagnostics.domain.model.Ignition;
 import pl.es8it.mas.diagnostics.domain.model.IgnitionStatus;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.time.Duration;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -45,6 +45,7 @@ class VehicleRabbitMqAdapterTest {
 
     private static final String QUEUE = "ignition-response";
     private static final byte[] BODY = new byte[0];
+    private static final Duration RESPONSE_TIMEOUT = Duration.ofMillis(1234);
 
     @Mock
     private RabbitTemplate rabbitTemplate;
@@ -61,11 +62,11 @@ class VehicleRabbitMqAdapterTest {
     @Mock
     private ConstraintViolation<VehicleIgnitionResponseDTO> violation;
 
-    @InjectMocks
     private VehicleRabbitMqAdapter adapter;
 
     @BeforeEach
     void setUp() {
+        adapter = new VehicleRabbitMqAdapter(rabbitTemplate, amqpAdmin, jsonMapper, validator, RESPONSE_TIMEOUT);
         given(amqpAdmin.declareQueue()).willReturn(new Queue(QUEUE));
     }
 
@@ -110,6 +111,7 @@ class VehicleRabbitMqAdapterTest {
         var thrown = assertThrows(MasServiceTimeoutException.class, adapter::getIgnitionStatus);
 
         assertEquals("Vehicle is not responding", thrown.getErrorMessage());
+        then(rabbitTemplate).should().receive(QUEUE, RESPONSE_TIMEOUT.toMillis());
     }
 
     @Test
