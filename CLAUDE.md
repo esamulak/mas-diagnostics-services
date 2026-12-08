@@ -33,20 +33,29 @@ project/                                      # packages: pl.es8it.mas.diagnosti
 - Keep Spring and contract DTOs in `infrastructure`, `@Bean` methods in `infrastructure/config`.
 - Validate contract DTOs with jakarta `Validator`.
 - Map enums by name: `valueOf(source.name())`.
+- Implement contract `...Api` interfaces as `...Controller` in `adapter/web/rest`.
+- Implement `port/out` as `...<Technology>Adapter` in `adapter/<kind>/<technology>`, created by `@Bean` in the shared `infrastructure/config/AdapterConfiguration`.
+- Throw mas-core exceptions from adapters, with the error message from the requirements.
 - Configure in `application.yml` under `mas.*`, with env vars for external systems.
-- Unit-test only application logic, without Spring, with BDDMockito.
+- Unit-test the implementations of all `port/in` and `port/out`, without Spring, with BDDMockito.
 - Prefer the simplest solution that works.
 - Don't write comments except `// TODO:`.
+- Mark stubbed code in the Red step with `// TODO: Pending implementation`.
 - Don't concatenate strings with `+`.
 - Don't hard-code values from contracts or configuration.
 - Ask before removing requirements or dependencies.
+- Run the local environment from `docker-compose.yml` on minimal `-alpine` images, each with `mem_limit`, a healthcheck and env vars with defaults.
+- Build the service image from the prebuilt `bootJar` in the root `Dockerfile`.
 
 ## Key commands
 
 ```bash
 ./gradlew build
 ./gradlew :application:test
+./gradlew :infrastructure:test
 ./gradlew :infrastructure:bootRun
+./gradlew :infrastructure:bootJar && docker compose up -d --build
+docker compose down
 ```
 
 ## Workflow
@@ -59,11 +68,15 @@ Stop only for commit message approval; then commit and continue automatically.
 4. Green: make the tests pass.
 5. Refactor with all tests green.
 6. Propose a commit message.
-7. Implement the adapters in `infrastructure`.
-8. Ensure `./gradlew build` passes.
-9. Add every repeating pattern to this file.
-10. Propose a commit message.
-11. Repeat from 2 until all requirements are done.
+7. Red: write compiling but failing tests of the adapters in `infrastructure` for the same requirement.
+8. Propose a commit message.
+9. Green: implement the adapters to make the tests pass.
+10. Refactor with all tests green.
+11. Ensure `./gradlew build` passes.
+12. Prepare the local environment: add every new external dependency to `docker-compose.yml` and ensure `docker compose up` starts the service healthy.
+13. Propose a commit message.
+14. Repeat from 2 until all requirements are done.
+15. Add every repeating pattern to this file.
 
 ## Git
 
