@@ -8,7 +8,6 @@ import org.springframework.amqp.core.MessageBuilder;
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import pl.es8it.mas.contract.vehicle.VehicleMessageTypes;
 import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionResponseDTO;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasInternalServerException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceNotFoundException;
@@ -25,6 +24,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 import static pl.es8it.mas.contract.vehicle.VehicleTopics.EXCHANGE;
+import static pl.es8it.mas.contract.vehicle.VehicleTopics.IGNITION_ERROR;
 import static pl.es8it.mas.contract.vehicle.VehicleTopics.IGNITION_REQUEST;
 import static pl.es8it.mas.contract.vehicle.VehicleTopics.IGNITION_RESPONSE;
 
@@ -52,7 +52,9 @@ public class VehicleRabbitMqAdapter implements VehiclePort {
     public Ignition getIgnitionStatus() {
         var queue = amqpAdmin.declareQueue();
         try {
-            amqpAdmin.declareBinding(BindingBuilder.bind(queue).to(new TopicExchange(EXCHANGE)).with(IGNITION_RESPONSE));
+            var exchange = new TopicExchange(EXCHANGE);
+            amqpAdmin.declareBinding(BindingBuilder.bind(queue).to(exchange).with(IGNITION_RESPONSE));
+            amqpAdmin.declareBinding(BindingBuilder.bind(queue).to(exchange).with(IGNITION_ERROR));
             requestIgnition();
             return toIgnition(receiveIgnition(queue.getName()));
         } finally {
@@ -85,7 +87,7 @@ public class VehicleRabbitMqAdapter implements VehiclePort {
     }
 
     private Ignition toIgnition(Message response) {
-        if (!VehicleMessageTypes.IGNITION.equals(response.getMessageProperties().getType())) {
+        if (!IGNITION_RESPONSE.equals(response.getMessageProperties().getReceivedRoutingKey())) {
             throw new MasInternalServerException(VEHICLE_SOFTWARE_ERROR);
         }
         var ignition = readIgnition(response.getBody());
