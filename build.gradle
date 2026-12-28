@@ -1,0 +1,25 @@
+plugins {
+	id 'org.springframework.boot' version '4.1.1' apply false
+}
+
+subprojects {
+	apply plugin: 'java'
+
+	group = 'pl.es8it.mas.diagnostics'
+	version = '0.0.1-SNAPSHOT'
+
+	java {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(25)
+		}
+	}
+
+	repositories {
+		mavenLocal()
+		mavenCentral()
+	}
+
+	dependencies {
+		implementation enforcedPlatform('pl.es8it.mas.bom:mas-bom:1.0.0')
+	}
+}
