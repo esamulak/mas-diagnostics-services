@@ -20,7 +20,7 @@ public class AdapterConfiguration {
                                    AmqpAdmin amqpAdmin,
                                    JsonMapper jsonMapper,
                                    Validator validator,
-                                   @Value("${mas.endpoints.response-timeout}") Duration responseTimeout) {
+                                   @Value("${mas.requirements.performance.endpoints.response-timeout}") Duration responseTimeout) {
 
         return new VehicleRabbitMqAdapter(rabbitTemplate, amqpAdmin, jsonMapper, validator, responseTimeout);
     }

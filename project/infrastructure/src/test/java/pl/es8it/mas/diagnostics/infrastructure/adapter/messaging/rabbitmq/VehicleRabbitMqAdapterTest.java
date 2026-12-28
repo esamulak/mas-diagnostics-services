@@ -20,8 +20,8 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import pl.es8it.mas.contract.vehicle.dto.IgnitionStatusDTO;
 import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionResponseDTO;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasInternalServerException;
-import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceNotFoundException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceTimeoutException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceUnavailableException;
 import pl.es8it.mas.diagnostics.domain.model.Ignition;
 import pl.es8it.mas.diagnostics.domain.model.IgnitionStatus;
 import tools.jackson.databind.json.JsonMapper;
@@ -105,7 +105,7 @@ class VehicleRabbitMqAdapterTest {
     void shouldFailWhenVehicleIsNotConnected() {
         givenRequestSent(false);
 
-        var thrown = assertThrows(MasServiceNotFoundException.class, adapter::getIgnitionStatus);
+        var thrown = assertThrows(MasServiceUnavailableException.class, adapter::getIgnitionStatus);
 
         assertEquals("No connection to the vehicle", thrown.getErrorMessage());
     }

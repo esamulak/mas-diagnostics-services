@@ -10,8 +10,8 @@ import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import pl.es8it.mas.contract.vehicle.dto.VehicleIgnitionResponseDTO;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasInternalServerException;
-import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceNotFoundException;
 import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceTimeoutException;
+import pl.es8it.mas.core.infrastructure.web.rest.error.MasServiceUnavailableException;
 import pl.es8it.mas.diagnostics.application.port.out.VehiclePort;
 import pl.es8it.mas.diagnostics.domain.model.Ignition;
 import pl.es8it.mas.diagnostics.domain.model.IgnitionStatus;
@@ -74,7 +74,7 @@ public class VehicleRabbitMqAdapter implements VehiclePort {
             throw new MasInternalServerException();
         }
         if (correlation.getReturned() != null) {
-            throw new MasServiceNotFoundException(VEHICLE_NOT_CONNECTED);
+            throw new MasServiceUnavailableException(VEHICLE_NOT_CONNECTED);
         }
     }
 
