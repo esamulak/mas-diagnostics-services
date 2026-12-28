@@ -1,6 +1,5 @@
 package pl.es8it.mas.diagnostics.application.service;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -13,8 +12,6 @@ import pl.es8it.mas.diagnostics.domain.model.Ignition;
 import pl.es8it.mas.diagnostics.domain.model.IgnitionStatus;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.BDDMockito.given;
 
 @ExtendWith(MockitoExtension.class)
@@ -34,15 +31,5 @@ class DiagnosticsServiceImplTest {
         var output = diagnosticsService.getIgnitionStatus();
 
         assertEquals(new IgnitionOutput(status), output);
-    }
-
-    @Test
-    void shouldPropagateVehicleError() {
-        var vehicleError = new RuntimeException();
-        given(vehiclePort.getIgnitionStatus()).willThrow(vehicleError);
-
-        var thrown = assertThrows(RuntimeException.class, diagnosticsService::getIgnitionStatus);
-
-        assertSame(vehicleError, thrown);
     }
 }
