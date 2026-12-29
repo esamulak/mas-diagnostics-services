@@ -17,9 +17,25 @@ subprojects {
 	repositories {
 		mavenLocal()
 		mavenCentral()
+		[
+			'mas-contract'    : ['pl.es8it.mas.contract'],
+			'mas-core'        : ['pl.es8it.mas.bom', 'pl.es8it.mas.core'],
+			'mas-requirements': ['pl.es8it.mas.requirements']
+		].each { repository, groups ->
+			maven {
+				url = "https://maven.pkg.github.com/esamulak/${repository}"
+				credentials {
+					username = System.getenv('GITHUB_ACTOR')
+					password = System.getenv('GITHUB_TOKEN')
+				}
+				content {
+					groups.each { includeGroup it }
+				}
+			}
+		}
 	}
 
 	dependencies {
-		implementation enforcedPlatform('pl.es8it.mas.bom:mas-bom:1.0.0')
+		implementation enforcedPlatform('pl.es8it.mas.bom:mas-bom:1.0.0-SNAPSHOT')
 	}
 }
