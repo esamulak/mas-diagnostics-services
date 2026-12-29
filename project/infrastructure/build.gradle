@@ -8,9 +8,9 @@ dependencies {
 
     implementation 'pl.es8it.mas.core:mas-core-infrastructure:1.0-SNAPSHOT'
 
-    implementation 'pl.es8it.mas.contract:mas-diagnostics-api:1.0.0'
-    implementation 'pl.es8it.mas.contract:mas-vehicle-api:1.0.0'
-    implementation 'pl.es8it.mas.requirements:mas-requirements:1.0.0'
+    implementation 'pl.es8it.mas.contract:mas-diagnostics-api:1.0.0-SNAPSHOT'
+    implementation 'pl.es8it.mas.contract:mas-vehicle-api:1.0.0-SNAPSHOT'
+    implementation 'pl.es8it.mas.requirements:mas-requirements:1.0.0-SNAPSHOT'
 
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
